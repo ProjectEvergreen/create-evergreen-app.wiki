@@ -43,7 +43,7 @@ This nicely compliments our [Component Driven Development](https://github.com/Pr
 
 > Check out this [great talk](https://www.youtube.com/watch?v=Io6JjgckHbg&t=1471s) by Justin Fagnani about **lit-html**.
 
-## Developer Dependencies
+## Developerment Guide
 
 ### NodeJS
 [NodeJS](https://nodejs.org/en/) is a command line interface for running JavaScript and boasts a robust ecosystem of great open source projects.  Install the LTS version and verify that it, and its package manager [**npm**](https://www.npmjs.com/) are working, by running the following in your terminal:
@@ -55,20 +55,52 @@ $ npm -v
 
 > **Note**: In some cases, you may need to open a new terminal window.
 
+### Workflows
+It is recommended that [**npm scripts**](https://docs.npmjs.com/misc/scripts) be used to capture common, development related workflows used in maintaining an application, like:
+* `develop` - task for starting a development server with file change detection, live reload, HMR, etc
+* `build` - task for building a production version of the application
+* `test` a task for running tests
+
+These scripts are defined in a project's _package.json_, like so:
+```javascript
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "rimraf ./build && webpack --config webpack.config.prod.js",
+    "develop": "webpack-dev-server --config webpack.config.develop.js --open",
+    "serve": "yarn build && cd build && http-server"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+```
+
+Run them from the command line in the root of the project
+```shell
+$ yarn develop
+
+# or
+$ npm run develop
+```
+
+> **Note**: all developer dependencies should be saved locally to the project!
+
+### Tools
 #### Dependency Management
 [**Yarn**](https://yarnpkg.com/en/) is a CLI package manager alternative to **npm**, which **Project Evergreen** favors.  However,  please consider **npm** first since it comes with NodeJS until you find issues (typically when running lots internal UI libraries and application's at scale). Either way, _commit your `.lock` file_! 👌
 
-### webpack
+#### Module Bundling
 [**webpack**](https://webpack.js.org/) is a web application bundler designed to make the building of modern JavaScript applications easy and extensible for a developers, with a focus on performance and build optimization for users.  
 
 In particular, **webpack** has a robust ecosystem of plugins that can be used for optimizating and fine tuning a web application to take advantage of latest best practices like inlining critical CSS and building a Progressive Web Application. 
 
 > **Project Evergreen** follows **webpack**'s recommended best practice of [splitting up configurations](https://webpack.js.org/guides/production/).
 
-### JavaScript
+#### JavaScript
 [**Babel**](https://babeljs.io/) transforms newer JavaScript features down to "older" JavaScript for those browsers that don't support the newer JavaScript features.  [**babel-preset-env**](https://github.com/babel/babel/tree/master/packages/babel-preset-env) and [**babel-polyfill**](https://github.com/babel/babel/tree/master/packages/babel-polyfill) are used to ensure that transformations only happen for those specific browsers we are targetting that don't understand the newer JavaScript features we are using.
 
 As browsers evolve automatically ("evergreen"), the build will evolve as well, to longer need to transpile down to older JavaScript if it becomes unnecessary.  Shipping the newest code will always provide the best benefit to our users.
 
-### CSS
+#### CSS
 [**PostCSS**](https://postcss.org/), like **Babel** for JavaScript (see above), transforms newer CSS to older CSS for those browsers that don't support the newer CSS features being used.
