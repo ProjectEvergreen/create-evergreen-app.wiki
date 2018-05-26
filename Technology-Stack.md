@@ -1,10 +1,74 @@
 # Technology Stack
-Naturally, we need to rely on some technology to assist us in application development.  The below are some of the technologies adopted by Project Evergreen.
+As the case usually is, we often do (and should!) rely on some external dependencies to assist in application development.  Not everything should be done by hand, especially if it falls far outside the scope of delivering immediate business value.
+
+Below are some key technologies that provide direct benefit to the development process, by making it easier to develop more robust applications while also lowering the risk of coupling too tightly to any one particular abstraction that isn't native to the web platform.
 
 ## Dependencies
 ### lit-html
-lit-html is 
+[**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
 
-### Developer Dependencies
+```javascript
+// example: HTML-in-JS ("JSX")
+import {html, render} from 'lit-html';
 
-###
+const HelloWorldComponent = (name) => {
+  const name = name || 'World';
+
+  return html`
+    <h1>Hello ${name}!</h1>
+  `;
+}
+
+render(HelloWorldComponent, document.getElementById('app'));
+```
+
+```javascript
+// example: external template (like Vue / Angular)
+import {html, render} from 'lit-html';
+import HelloWorldComponentTemplate from './hello-world.html';
+
+const HelloWorldComponent = (name) => {
+  const name = name || 'World';
+
+  return html`${HelloWorldComponentTemplate}`;
+}
+
+render(HelloWorldComponent, document.getElementById('app'));
+```
+
+This nicely compliments our [Component Driven Development](https://github.com/ProjectEvergreen/project-evergreen/wiki/Component-Driven-Development) approach, as well as the potential of not being needed when future specfications come along.
+
+> #### Note
+> We can also use **lit-html** to import our CSS!  See the Component Driven Development guide above for examples!
+
+> Check out this [great talk](https://www.youtube.com/watch?v=Io6JjgckHbg&t=1471s) by Justin Fagnani about **lit-html**.
+
+## Developer Dependencies
+
+### NodeJS
+[NodeJS](https://nodejs.org/en/) is a command line interface for running JavaScript and boasts a robust ecosystem of great open source projects.  Install the LTS version and verify that it, and its package manager [**npm**](https://www.npmjs.com/) are working, by running the following in your terminal:
+
+```shell
+$ node -v
+$ npm -v
+```
+
+> **Note**: In some cases, you may need to open a new terminal window.
+
+#### Dependency Management
+[**Yarn**](https://yarnpkg.com/en/) is a CLI package manager alternative to **npm**, which **Project Evergreen** favors.  However,  please consider **npm** first since it comes with NodeJS until you find issues (typically when running lots internal UI libraries and application's at scale). Either way, _commit your `.lock` file_! 👌
+
+### webpack
+[**webpack**](https://webpack.js.org/) is a web application bundler designed to make the building of modern JavaScript applications easy and extensible for a developers, with a focus on performance and build optimization for users.  
+
+In particular, **webpack** has a robust ecosystem of plugins that can be used for optimizating and fine tuning a web application to take advantage of latest best practices like inlining critical CSS and building a Progressive Web Application. 
+
+> **Project Evergreen** follows **webpack**'s recommended best practice of [splitting up configurations](https://webpack.js.org/guides/production/).
+
+### JavaScript
+[**Babel**](https://babeljs.io/) transforms newer JavaScript features down to "older" JavaScript for those browsers that don't support the newer JavaScript features.  [**babel-preset-env**](https://github.com/babel/babel/tree/master/packages/babel-preset-env) and [**babel-polyfill**](https://github.com/babel/babel/tree/master/packages/babel-polyfill) are used to ensure that transformations only happen for those specific browsers we are targetting that don't understand the newer JavaScript features we are using.
+
+As browsers evolve automatically ("evergreen"), the build will evolve as well, to longer need to transpile down to older JavaScript if it becomes unnecessary.  Shipping the newest code will always provide the best benefit to our users.
+
+### CSS
+[**PostCSS**](https://postcss.org/), like **Babel** for JavaScript (see above), transforms newer CSS to older CSS for those browsers that don't support the newer CSS features being used.

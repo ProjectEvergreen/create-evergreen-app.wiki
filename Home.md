@@ -2,10 +2,11 @@
 This wiki aims to provide a documentation hub for all useful aspects of maintaining a modern "evergreen" web application.
 
 ## Guiding Principles
-The folllwing outline some of the values Project Evergreen has embraced and how it guides its strategy:
+The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
 - Performance and Security
 - Polyfills over Frameworks
 - Provide an comfortable interesection for User Experience and Developer Experience
+- Component Driven Development
 
 Visit [our website](https://project-evergreen.thegreenhouse.io/) for more information.
 
