@@ -11,7 +11,7 @@ The following outlines some of the values Project Evergreen has embraced and how
 Visit [our website](https://project-evergreen.thegreenhouse.io/) for more information.
 
 ## Table of Contents
-- [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack) (TODO)
+- [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack)
 - [Project Structure](https://github.com/ProjectEvergreen/project-evergreen/wiki/Project-Structure) (TODO)
 - [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (TODO)
 - [Component Driven Development](https://github.com/ProjectEvergreen/project-evergreen/wiki/Component-Driven-Development) (TODO)
