@@ -102,5 +102,69 @@ In particular, **webpack** has a robust ecosystem of plugins that can be used fo
 
 As browsers evolve automatically ("evergreen"), the build will evolve as well, to longer need to transpile down to older JavaScript if it becomes unnecessary.  Shipping the newest code will always provide the best benefit to our users.
 
+##### Features We ❤️
+* [x] [Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+* [x] [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+* [x] [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+* [x] [Web Components](https://www.webcomponents.org/) (Custom Elements / Shadow DOM / HTML Templates)
+* [x] [Template Literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
+* [x] [`Array[map,reduce,filter, etc]`, `Map`, `Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/New_in_JavaScript/ECMAScript_2015_support_in_Mozilla)
+* [x] [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
+* [x] [Observables](https://github.com/tc39/proposal-observable) 🤞
+
+##### Sample JavaScript Code
+```javascript
+// sample code
+import { html, render } from 'lit-html';
+import css from './footer.css';
+
+class Footer extends HTMLElement {
+
+  constructor() {
+    super();
+    
+    this.root = this.attachShadow({ mode: 'closed' });
+    render(this.template(), this.root);
+  }
+
+  template() {
+    return html`
+      <style>
+        ${css}
+      </style>
+      
+      <footer>
+        <h3>&copy; Project Evergreen 2018</h3>
+      </footer>
+    `;
+  }
+}
+
+customElements.define('pe-footer', Footer);
+```
+
 #### CSS
 [**PostCSS**](https://postcss.org/), like **Babel** for JavaScript (see above), transforms newer CSS to older CSS for those browsers that don't support the newer CSS features being used.
+
+##### Features We ❤️
+* [x] Flexbox / CSS Grid
+* [x] Nested Selectors
+* [x] `@import`
+* [x] CSS Variables
+* [x] `:host` and other new psuedo-selectors
+
+##### Sample CSS Code
+```css
+/* sample code*/
+:host {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 40px;
+  cursor: pointer;
+
+  & .header-text {
+    margin: 0 auto;
+  }
+}
+```

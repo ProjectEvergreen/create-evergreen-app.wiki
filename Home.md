@@ -12,7 +12,10 @@ Visit [our website](https://project-evergreen.thegreenhouse.io/) for more inform
 
 ## Table of Contents
 - [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack)
-- [Project Structure](https://github.com/ProjectEvergreen/project-evergreen/wiki/Project-Structure) (TODO)
+- [Component Driven Development](https://github.com/ProjectEvergreen/project-evergreen/wiki/Component-Driven-Development)
 - [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (TODO)
-- [Component Driven Development](https://github.com/ProjectEvergreen/project-evergreen/wiki/Component-Driven-Development) (TODO)
 - [Browser Support Matrix](https://github.com/ProjectEvergreen/project-evergreen/wiki/Browser-Support-Matrix) (TODO)
+
+## Other Topics (?)
+- [] Hosting (AWS, other?)
+- [] Release Management (Continous Integration / Continuous Delivery)
