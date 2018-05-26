@@ -43,7 +43,7 @@ This nicely compliments our [Component Driven Development](https://github.com/Pr
 
 > Check out this [great talk](https://www.youtube.com/watch?v=Io6JjgckHbg&t=1471s) by Justin Fagnani about **lit-html**.
 
-## Developerment Guide
+## Developement Guide
 
 ### NodeJS
 [NodeJS](https://nodejs.org/en/) is a command line interface for running JavaScript and boasts a robust ecosystem of great open source projects.  Install the LTS version and verify that it, and its package manager [**npm**](https://www.npmjs.com/) are working, by running the following in your terminal:
