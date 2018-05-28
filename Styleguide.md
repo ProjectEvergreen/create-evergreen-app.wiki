@@ -1,8 +1,8 @@
-# Component Driven Development
-Just as important as the way the application is written, is how to structure and organize the application.  This section covers general conventions for designing and architecting a web application that builds around Web Components and the [App Shell Model](https://developers.google.com/web/fundamentals/architecture/app-shell).
+Just as important as the way the application is written, is how to structure and organize the application.  This section covers general conventions for designing and architecting a web application that builds around Component Driven Development and the [App Shell Model](https://developers.google.com/web/fundamentals/architecture/app-shell).
+
 
 ## Project Structure
-Setting up our workspace is a good first step for starting any application.  Let's take a look at what makes up a typical directory structure:
+Setting up our workspace is a good first step for starting any application.  Let's take a look at what makes up a typical project structure:
 ```shell
 .
 ├── src
@@ -44,25 +44,24 @@ Setting up our workspace is a good first step for starting any application.  Let
 └── yarn.lock
 ```
 
-* `/` - at the root of the project are our configuration files i.e. _.eslintrc, _.babelrc_, webpack config
+* `/` - at the root of the project are our configuration files i.e. _.eslintrc_, _.babelrc_, webpack configs, etc
 * `src/app/` - main application module
-* `src/components/` - resusable UI component modules
-* `src/services/` - non UI functions / classes for handling / wrapping backend REST or browser APIs calls, typically not tied to the UI
-* `src/pages/` - routable "views" / states, also defined as components (Custom Elements)
+* `src/components/` - resusable UI based component modules
+* `src/services/` - non UI functions / classes for handling + wrapping backend REST or browser APIs calls, typically not tied to the UI
+* `src/pages/` - routable "views" / states, also defined as components
 * `src/index.html` - main layout of the application, the "app shell"
 * `src/index.js` - main entry point into the application, responsible for using `import` to load the app module
 * `test/` - integration, E2E tests
 
-## Web Components
-The core building blocks of a modern web application, "Web Components" help encapsulate business and rendering logic using a set of complimentary Web APIs (Custom Elements, Shadow DOM, HTML Templates).  
+## Component Driven Development (Web Components)
+The core building blocks of a modern web application, ["Web Components"](https://developer.mozilla.org/en-US/docs/Web/Web_Components) help encapsulate business and rendering logic using a set of complimentary Web APIs ([Custom Elements](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements), [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM), [HTML Templates](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template)).  
 
 By subclassing the `HTMLElement` base class and combining that with [**lit-html**](https://github.com/Polymer/lit-html), we can create our own reusable HTML tags and glue that to a `class` or `function`.
 
-### Example Component
+### Sample Component
 So let's take a look at one now!  The component belows renders a list of "Todo" items and shows how an event can be setup to add a new "todo" to the list when a button in the template is clicked.
 
-Code for deleting a "todo" is also showcased.
-
+#### JavaScript
 ```javascript
 import { html, render } from 'lit-html';
 import css from './todo-list.css';
@@ -72,7 +71,7 @@ class TodoList extends HTMLElement {
   constructor() {
     super();
 
-    // our todo "list"
+    // our todos "list" property
     this.todos = [];
 
     // setup Shadow DOM
@@ -80,45 +79,33 @@ class TodoList extends HTMLElement {
     
     // render the result of this.template() to this.root
     render(this.template(), this.root);
-    
-    // setup "static" event handlers after initial render
-    this.root.getElementById('add-todo').addEventListener('click', this.addTodo.bind(this));
   }
 
   addTodo() {
-    const newTodoValue = this.root.getElementById('todo-input').value;
+    // notice we can access elements within the Shadom DOM using standard browser APIs
+    const inputElement = this.root.getElementById('todo-input');
 
-    if (newTodoValue && newTodoValue !== '') {
+    if (inputElement.value && inputElement.value !== '') {
       this.todos.push({
         completed: false,
         task: newTodoValue,
-        id: this.todos.length,
-        created: new Date().getTime()
+        id: new Date().getTime(),
+        createdTime: new Date().getTime()
       });
 
       // reset the value of our <input> element and then re-render the element
-      this.root.getElementById('todo-input').value = '';
+      inputElement.value = '';
       render(this.template(), this.root);
     } else {
       console.warn('invalid input, please try again');
     }
   }
 
-  deleteTodo(todoId) {    
-    this.todos = this.todos.filter((todo) => {
-      return todo.id !== todoId;
-    });
-
-    render(this.template(), this.root);
-  }
-
   renderTodoListItems() {
     return this.todos.map((todo) => {
       return html`
         <li>
-          ${todo.task}
-              
-          <span class="delete-todo">X</span>
+          ${todo.task}<span class="delete-todo">X</span>
         </li>
       `;
     });
@@ -131,10 +118,10 @@ class TodoList extends HTMLElement {
       </style>
       
       <div>
-        <h3>My Todo List 📝</h3>
+        <h3><u>My Todo List 📝</u></h3>
 
         <input id="todo-input" type="text" placeholder="Food Shopping" required/>
-        <button id="add-todo">+ Add</button>
+        <button id="add-todo" onclick=${ this.addTodo.bind(this) }>+ Add</button>
 
         <ol>
           ${ this.renderTodoListItems() }
@@ -150,7 +137,7 @@ customElements.define('todo-list', TodoList);
 
 With tools like [**Babel**](https://babeljs.io/), we can safely use all these modern features and let the [Build Pipeline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) take care of the rest.
 
-## CSS
+#### CSS
 Although a lot of attention gets paid to JavaScript, CSS has come a long way too. Although spec work is still ongoing to mature a lot of the developer experience features valued in tools like [**Less**](http://lesscss.org/) and [**Sass**](https://sass-lang.com/),  luckily we have [**PostCSS**](https://postcss.org/) to help us out. 👍
 
 Let's take a look at some modern CSS, as in this example for a `<Card>` component.
@@ -213,6 +200,79 @@ Let's take a look at some modern CSS, as in this example for a `<Card>` componen
   }
 }
 ```
+
+## Event Handling (Pass Down, Bubble Up)
+Event handling plays an important part in inter-component communication.  For smaller / more compartmentalized applications or when a central, shared state management solution (like [Redux](https://redux.js.org/)) isn't needed, the browsers [`CustomEvent` API](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) can be used to facilitate this communication.
+
+Below is an example of the `TodoList` component (from above) registering two custom events that are then used by a `TodoListItem` to propogate state updates to the parent component, using `addEventListener`
+
+```javascript
+// TodoList component
+constructor() {
+  super();
+
+  this.todos = [];
+  this.root = this.attachShadow({ mode: 'closed' });
+
+  document.addEventListener('deleteTodo', (event) => this.deleteTodo(event.detail));
+  document.addEventListener('completeTodo', (event) => this.completeTodo(event.detail));
+
+  render(this.template(), this.root);
+}
+
+// TodoListItem component
+class TodoListItem extends HTMLElement {
+  constructor() {
+    super();
+    
+    this._todo = {};
+    this.root = this.attachShadow({ mode: 'closed' });
+
+    render(this.template(), this.root);
+  }
+
+  /* code */
+  
+  dispatchCompleteTodoEvent() {
+    const event = new CustomEvent('completeTodo', { detail: this._todo.id });
+
+    document.dispatchEvent(event);
+  }
+
+  dispatchDeleteTodoEvent() {
+    const event = new CustomEvent('deleteTodo', { detail: this._todo.id });
+
+    document.dispatchEvent(event);
+  }
+
+  template() {
+    const isCompleted = this._todo.completed;
+    const completionStatus = isCompleted ? '✅' : '⛔';
+
+    return html` 
+      <style>
+        ${css}
+      </style>
+
+      <span>
+        ${this._todo.task}
+
+        <input class="complete-todo" type="checkbox" checked=${isCompleted} onchange=${ this.dispatchCompleteTodoEvent.bind(this) }/>
+        <span>${ completionStatus }</span>
+            
+        <span class="delete-todo" onclick=${ this.dispatchDeleteTodoEvent.bind(this) }>❌</span>
+      </span>
+    `;
+  }
+}
+```
+
+> The general rule of 👍 is
+> * Pass data down
+> * Bubble events up
+
+## State Management
+TODO
 
 ## Routing
 TODO

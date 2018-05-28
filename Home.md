@@ -4,18 +4,23 @@ This wiki aims to provide a documentation hub for all useful aspects of maintain
 ## Guiding Principles
 The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
 - Performance and Security
-- Polyfills over Frameworks
-- Provide an comfortable interesection for User Experience and Developer Experience
+- Standards based based practices and patterns
+- Polyfills over Frameworks, libraries where needed to not reinvent the wheel
+- Provide a comfortable interesection for User Experience and Developer Experience
 - Component Driven Development
 
-Visit [our website](https://project-evergreen.thegreenhouse.io/) for more information.
+Visit [our website](https://project-evergreen.thegreenhouse.io/) for more information about the project in general.
 
 ## Table of Contents
 - [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack)
-- [Component Driven Development](https://github.com/ProjectEvergreen/project-evergreen/wiki/Component-Driven-Development)
+- [Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide)
 - [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (TODO)
 - [Browser Support Matrix](https://github.com/ProjectEvergreen/project-evergreen/wiki/Browser-Support-Matrix) (TODO)
 
-## Other Topics (?)
+#### Other Topics (?)
 - [] Hosting (AWS, other?)
 - [] Release Management (Continous Integration / Continuous Delivery)
+
+## Links / References
+- [Web Component Best Practices](https://developers.google.com/web/fundamentals/web-components/best-practices)
+- [Custom Elements Everywhere](https://custom-elements-everywhere.com/)

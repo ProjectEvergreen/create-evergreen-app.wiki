@@ -1,4 +1,3 @@
-# Technology Stack
 As the case usually is, we often do (and should!) rely on some external dependencies to assist in application development.  Not everything should be done by hand, especially if it falls far outside the scope of delivering immediate business value.
 
 Below are some key technologies that provide direct benefit to the development process, by making it easier to develop more robust applications while also lowering the risk of coupling too tightly to any one particular abstraction that isn't native to the web platform.
@@ -6,6 +5,8 @@ Below are some key technologies that provide direct benefit to the development p
 ## Dependencies
 ### lit-html
 [**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
+
+> Note: Use `lit-html/lib/lit-extended` when needed.
 
 ```javascript
 // example: HTML-in-JS ("JSX")
@@ -25,7 +26,7 @@ render(HelloWorldComponent, document.getElementById('app'));
 ```javascript
 // example: external template (like Vue / Angular)
 import {html, render} from 'lit-html';
-import HelloWorldComponentTemplate from './hello-world.html';
+import HelloWorldComponentTemplate from './hello-world.template.html';
 
 const HelloWorldComponent = (name) => {
   const name = name || 'World';
@@ -36,7 +37,9 @@ const HelloWorldComponent = (name) => {
 render(HelloWorldComponent, document.getElementById('app'));
 ```
 
-This nicely compliments our [Component Driven Development](https://github.com/ProjectEvergreen/project-evergreen/wiki/Component-Driven-Development) approach, as well as the potential of not being needed when future specfications come along.
+This nicely compliments the [Component Driven Development approach from the Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide), as well as the potential of not being needed when future specfications come along.
+
+**lit-html** is not the only option here however, so check out some of the others if you want, like [**hyperHTML**](https://github.com/WebReflection/hyperHTML).  Keep in mind that whatever library you use choose, that it sticks to the use of JavaScript template string literals.
 
 > #### Note
 > We can also use **lit-html** to import our CSS!  See the Component Driven Development guide above for examples!
