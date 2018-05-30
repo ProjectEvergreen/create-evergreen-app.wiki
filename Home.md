@@ -9,8 +9,6 @@ The following outlines some of the values Project Evergreen has embraced and how
 - Provide a comfortable interesection for User Experience and Developer Experience
 - Component Driven Development
 
-Visit [our website](https://project-evergreen.thegreenhouse.io/) for more information about the project in general.
-
 ## Table of Contents
 - [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack)
 - [Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide)
@@ -20,6 +18,10 @@ Visit [our website](https://project-evergreen.thegreenhouse.io/) for more inform
 #### Other Topics (?)
 - [] Hosting (AWS, other?)
 - [] Release Management (Continous Integration / Continuous Delivery)
+
+## Reference Projects
+- [Todo App](https://github.com/ProjectEvergreen/todo-app)
+- [Public Website](https://github.com/ProjectEvergreen/website)
 
 ## Links / References
 - [Web Component Best Practices](https://developers.google.com/web/fundamentals/web-components/best-practices)
