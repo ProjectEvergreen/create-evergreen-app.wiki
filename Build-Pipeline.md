@@ -1,4 +1,1 @@
-webpack for module bundling, route based code splitting and lazy loading
-
-PostCSS
-Babel
+TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/25

@@ -272,10 +272,10 @@ class TodoListItem extends HTMLElement {
 > * Bubble events up
 
 ## State Management
-TODO
+TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/30
 
 ## Routing
-TODO
+TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/2
 
 ## Unit testing
-TODO
+TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/1

@@ -6,7 +6,7 @@ Below are some key technologies that provide direct benefit to the development p
 ### lit-html
 [**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
 
-> Note: Use `lit-html/lib/lit-extended` when needed.
+> Note: We are currently evaluating the use of [`lit-html-element`](https://github.com/ProjectEvergreen/project-evergreen/issues/14) or other similar base `class` solutions.
 
 ```javascript
 // example: HTML-in-JS ("JSX")
