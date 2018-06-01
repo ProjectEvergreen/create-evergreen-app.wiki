@@ -42,7 +42,7 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 
 ## Reference Projects
 - [Todo App](https://github.com/ProjectEvergreen/todo-app)
-- [Public Website](https://github.com/ProjectEvergreen/website)
+- [Website](https://github.com/ProjectEvergreen/projectevergreen.github.io)
 
 ## Links / References
 - [Web Component Best Practices](https://developers.google.com/web/fundamentals/web-components/best-practices)
