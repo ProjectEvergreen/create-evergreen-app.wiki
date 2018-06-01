@@ -1,13 +1,21 @@
 ![](https://s3.amazonaws.com/uploads.thegreenhouse.io/project-evergreen/logo-small.png)
 
-# Welcome to the project-evergreen wiki!
+# Welcome to the Project Evergreen wiki!
 This wiki aims to provide a documentation hub for all useful aspects of maintaining a modern "evergreen" web application.  Please [reach out](https://twitter.com/PrjEvergreen) or open an issue if you have any questions, thoughts or feedback; we would love to hear from you! 👋
+
+#### tl;dr
+> By making emerging Web APIs and language features more accessible and tangible to developers and organizations, and with the rise of evergreen browsers, we feel there is now oppourtunity for evergreen web applications to exist, and we think that’s pretty cool!
+
+## Community First
+The aim of Project Evergreen is just to provide a certain perspective on how to develop modern, standards compliant, and evergreen web applications.  As it is still a "young" project, it does not claim to have all the answers, or opinions just yet.  
+
+We do want your feedback and contributions though, to best understand how you develop and what tools, patterns, conventions, and workflows you like and for what reasons, if not covered in our documentatation.  If we can, we'll work together with you on an "evergreen" solution that may satisfy the same use case!  Either way it is  a win-win since we'll all learn something together.
 
 ## Guiding Principles
 The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
 - Support a community of asking questions, being curious, and pushing the boundaries
 - Standards based best practices and patterns
-- Polyfills over Frameworks, libraries where needed to not reinvent the wheel
+- Polyfills over frameworks, libraries where needed to not reinvent the wheel
 - Performance and Security
 - Provide a comfortable interesection for User Experience and Developer Experience
 - Reliable documentation and clear + simple code samples
