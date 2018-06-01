@@ -4,7 +4,7 @@
 This wiki aims to provide a documentation hub for all useful aspects of maintaining a modern "evergreen" web application.  Please [reach out](https://twitter.com/PrjEvergreen) or open an issue if you have any questions, thoughts or feedback; we would love to hear from you! 👋
 
 #### tl;dr
-> By making emerging Web APIs and language features more accessible and tangible to developers and organizations, and with the rise of evergreen browsers, we feel there is now oppourtunity for evergreen web applications to exist, and we think that’s pretty cool!
+> By making emerging Web APIs and language features more accessible and tangible to developers and organizations, and with the rise of evergreen browsers, we feel there is now oppourtunity for evergreen web applications to exist, and we think that’s pretty cool! 🤓
 
 ## Community First
 The aim of Project Evergreen is just to provide a certain perspective on how to develop modern, standards compliant, and evergreen web applications.  As it is still a "young" project, it does not claim to have all the answers, or opinions just yet.  
