@@ -46,9 +46,9 @@ Setting up our workspace is a good first step for starting any application.  Let
 
 * `/` - at the root of the project are our configuration files i.e. _.eslintrc_, _.babelrc_, webpack configs, etc
 * `src/app/` - main application module
-* `src/components/` - resusable UI based component modules
+* `src/components/` - resusable UI component modules (custom elements)
 * `src/services/` - non UI functions / classes for handling + wrapping backend REST or browser APIs calls, typically not tied to the UI
-* `src/pages/` - routable "views" / states, also defined as components
+* `src/pages/` - routable "views" / states (also custom elements)
 * `src/index.html` - main layout of the application, the "app shell"
 * `src/index.js` - main entry point into the application, responsible for using `import` to load the app module
 * `test/` - integration, E2E tests
