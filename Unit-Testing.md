@@ -95,7 +95,7 @@ customElements.define('x-greeting', GreetingComponent);
 
 _test/index.html_
 Our test scaffold that pulls in polyfills and sets up our component in a fixture for unit testing/
-```javascript
+```html
 <!doctype html>
 <html>
 
