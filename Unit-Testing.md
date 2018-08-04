@@ -14,7 +14,7 @@ There are a couple steps needed to get started with unit testing.
 ### Web Component Tester
 Web Component Tester was developed by the Polymer team with the goal of providing a test driven runtime and environment.  In addition to being a test runner, it also provides [Mocha]() and [Chai]() out of the box with support for both TDD and BDD testing flavors.
 
-### Java
+#### Java ☕
 **WCT** use [**Selenium**](https://www.seleniumhq.org/) under the hood, so you will need to make sure that you have [a JRE installed](https://java.com/en/download/) and available on your `PATH`
 ```shell
 $ which java
