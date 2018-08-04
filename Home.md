@@ -42,7 +42,7 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 - [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack) (WIP)
 - [Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide) (WIP)
 - [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (WIP)
-- [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Unit-Testing) (WIP)
+- [Unit Testing](https://github.com/ProjectEvergreen/project-evergreen/wiki/Unit-Testing) (WIP)
 - [Browser Support Matrix](https://github.com/ProjectEvergreen/project-evergreen/wiki/Browser-Support-Matrix) (TODO)
 
 #### Other Topics (?)

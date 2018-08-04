@@ -62,6 +62,8 @@ Add this to the root of your project in a file called _wct.conf.json_.
 ```
 
 ### Create a test! 🔴 🔵
+> 👉 Checkout our [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack) wiki docs to learn more about `lit-html` and `LitElement`
+
 _src/greeting.js_ - our component
 ```javascript
 import { LitElement, html } from '@polymer/lit-element';
@@ -94,9 +96,9 @@ customElements.define('x-greeting', GreetingComponent);
 ```
 
 _test/index.html_
-Our test scaffold that pulls in polyfills and sets up our component in a fixture for unit testing/
+Our test scaffold that pulls in polyfills and sets up our component in a [fixture](https://github.com/PolymerElements/test-fixture) for unit testing.
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html>
 
   <head>
@@ -106,7 +108,6 @@ Our test scaffold that pulls in polyfills and sets up our component in a fixture
     <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-bundle.js"></script>
     <script type="module" src="../src/greeting.js"></script>
     
-    <!-- this creates a test fixture for unit test -->
     <test-fixture id="greeting">
       <template>
         <x-greeting name="Owen"></x-greeting>
@@ -159,7 +160,7 @@ describe('GreetingComponent', () => {
 ```
 
 ### Run the tests! 🏃
-Create an npm script in package.json
+Create an npm script in _package.json_
 ```javascript
 "scripts": {
   ...
