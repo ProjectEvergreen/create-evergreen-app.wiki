@@ -9,13 +9,13 @@ Unit testing is an important part of developing any application.  This document 
 ## Setup
 There are a couple steps needed to get started with unit testing.  
 
-> For the purposes of this guide, we will be setting up Chrome to run in [headless mode].  This makes it easy to run in continuous integration environments.
+> For the purposes of this guide, we will be setting up Chrome to run in [headless mode](https://github.com/t2ym/wct-headless).  This makes it easy to run in continuous integration environments.
 
 ### Web Component Tester
 Web Component Tester was developed by the Polymer team with the goal of providing a test driven runtime and environment.  In addition to being a test runner, it also provides [Mocha]() and [Chai]() out of the box with support for both TDD and BDD testing flavors.
 
 ### Java
-Make sure that you also have [Java installed](https://java.com/en/download/) and available on your `PATH`.
+**WCT** use [**Selenium**](https://www.seleniumhq.org/) under the hood, so you will need to make sure that you have [a JRE installed](https://java.com/en/download/) and available on your `PATH`
 ```shell
 $ which java
 /usr/bin/java
@@ -25,7 +25,7 @@ Java(TM) SE Runtime Environment 18.3 (build 10.0.1+10)
 Java HotSpot(TM) 64-Bit Server VM 18.3 (build 10.0.1+10, mixed mode)
 ```
 
-> If you use Docker, [check out this handy container that has all the essentially NodeJS development tools out of the box]()!
+> If you use Docker, [checkout this handy container that has all the essential NodeJS development tools ready out of the box](https://github.com/thegreenhouseio/docker-nodejs-dev), including Java and Puppeteer!
 
 #### Install WCT and needed dependencies 📦
 ```shell
@@ -37,7 +37,7 @@ $ npm install wct-browser-legacy wct-headless web-component-tester @polymer/test
 ```
 
 #### Configure WCT ⚙️
-Add this to the root of your project as _wct.conf.json_.
+Add this to the root of your project in a file called _wct.conf.json_.
 ```
 {
   "plugins": {
