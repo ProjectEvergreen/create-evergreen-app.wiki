@@ -2,8 +2,9 @@ Unit testing is an important part of developing any application.  This document 
 
 > ##### ⚠️ We could use your help!  
 > If you're interested in some unit testing related tasks, please consider checking out some related issues we love your help with!
-> - Adding unit testing to projects ([website](https://github.com/ProjectEvergreen/projectevergreen.github.io/issues/18), [todo-app](https://github.com/ProjectEvergreen/todo-app/issues/12))
+> - Adding unit testing to projects like the [website](https://github.com/ProjectEvergreen/projectevergreen.github.io/issues/18) or [todo-app](https://github.com/ProjectEvergreen/todo-app/issues/12))
 > - [Enabling a watch (TDD) "mode"](https://github.com/ProjectEvergreen/project-evergreen/issues/42) for continuous development while unit testing
+> - [Code Coverage reporting](https://github.com/ProjectEvergreen/project-evergreen/issues/43)
 > - More documentation and examples like for event handling (Custom Events)
 
 ## Setup
