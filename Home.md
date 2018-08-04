@@ -7,9 +7,9 @@ This wiki aims to provide a documentation hub for all useful aspects of maintain
 > By making emerging Web APIs and language features more accessible and tangible to developers and organizations, and with the rise of evergreen browsers, we feel there is now oppourtunity for evergreen web applications to exist, and we think that’s pretty cool! 🤓
 
 ## Community First
-The aim of Project Evergreen is just to provide a certain perspective on how to develop modern, standards compliant, and evergreen web applications.  As it is still a "young" project, it does not claim to have all the answers, or opinions just yet.  
+The aim of Project Evergreen is just to provide a certain perspective on how to develop modern, standards compliant, and evergreen web applications.  As it is still a "young" project, it does not claim to have all the answers, or opinions, just yet.  
 
-We do want your feedback and contributions though, to best understand how you develop and what tools, patterns, conventions, and workflows you like and for what reasons, if not covered in our documentatation.  If we can, we'll work together with you on an "evergreen" solution that may satisfy the same use case!  Either way it is  a win-win since we'll all learn something together.
+We do want your feedback and contributions though, to best understand how you develop and what tools, patterns, conventions, and workflows you like and for what reasons, if not covered in our documentatation.  If we can, we'll work together with you on an "evergreen" solution that may satisfy the same use case!  Either way it is a win-win since we'll all learn something together.
 
 ## Guiding Principles
 The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
@@ -39,9 +39,10 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 * Operate with security and trust in mind
 
 ## Table of Contents
-- [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack)
-- [Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide)
-- [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (TODO)
+- [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack) (WIP)
+- [Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide) (WIP)
+- [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (WIP)
+- [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Unit-Testing) (WIP)
 - [Browser Support Matrix](https://github.com/ProjectEvergreen/project-evergreen/wiki/Browser-Support-Matrix) (TODO)
 
 #### Other Topics (?)
@@ -51,7 +52,10 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 ## Reference Projects
 - [Todo App](https://github.com/ProjectEvergreen/todo-app)
 - [Website](https://github.com/ProjectEvergreen/projectevergreen.github.io)
+- [Simple Slider Component](https://github.com/ProjectEvergreen/component-simple-slider)
 
 ## Links / References
 - [Web Component Best Practices](https://developers.google.com/web/fundamentals/web-components/best-practices)
 - [Custom Elements Everywhere](https://custom-elements-everywhere.com/)
+- [lit-html-examples](https://github.com/LarsDenBakker/lit-html-examples)
+- [create-lit-app](https://github.com/thepassle/create-lit-app/)

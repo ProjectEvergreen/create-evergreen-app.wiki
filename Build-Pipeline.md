@@ -1,6 +1,8 @@
 Currently Project Evergreen is using a combination of **webpack**, **Babel**, and **PostCSS** in the reference app projects in its GitHub organization.
 
-> **Note:** More [thorough investigation](https://github.com/ProjectEvergreen/project-evergreen/issues/25) needs to be done to determine the pros / cons of using a module bundler vs shipping straight Modules.
+> **Note:** More [thorough investigation](https://github.com/ProjectEvergreen/project-evergreen/issues/25) needs to be done to determine the pros / cons of using a module bundler vs shipping straight Modules.  
+> 
+> General approach by Project Evergreen presently is to use a module bunder (**webpack**) + long term caching + HTTP/2.
 
 ## Evergreen Build
 ### weback

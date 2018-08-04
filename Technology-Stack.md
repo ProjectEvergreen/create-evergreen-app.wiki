@@ -2,6 +2,11 @@ As the case usually is, we often do (and should!) rely on some external dependen
 
 Below are some key technologies that provide direct benefit to the development process, by making it easier to develop more robust applications while also lowering the risk of coupling too tightly to any one particular abstraction that isn't native to the web platform.
 
+> ##### ⚠️ We could use your help!  
+> If you're interested in keeping an eye on new standards and browser features, [checkout some of our issues we've made to follow those proposals](https://github.com/ProjectEvergreen/project-evergreen/issues?q=is%3Aissue+is%3Aopen+label%3A%22future+spec%22), or [submit your own](https://github.com/ProjectEvergreen/project-evergreen/issues)!
+>
+> We appreciate all contributions!  🙏
+
 ## Dependencies
 ### lit-html
 [**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
@@ -9,7 +14,7 @@ Below are some key technologies that provide direct benefit to the development p
 > Note: We are currently evaluating the use of [`lit-html-element`](https://github.com/ProjectEvergreen/project-evergreen/issues/14) or other similar base `class` solutions.
 
 ```javascript
-// example: HTML-in-JS ("JSX")
+// example: HTML-in-JS (think of JSX)
 import {html, render} from 'lit-html';
 
 const HelloWorldComponent = (name) => {
@@ -24,9 +29,9 @@ render(HelloWorldComponent, document.getElementById('app'));
 ```
 
 ```javascript
-// example: external template (like Vue / Angular)
+// example: consuming an external template (like for Vue / Angular), using webpack
 import {html, render} from 'lit-html';
-import HelloWorldComponentTemplate from './hello-world.template.html';
+import HelloWorldComponentTemplate from '!to-string-loader!html-loader!./hello-world.template.html';
 
 const HelloWorldComponent = (name) => {
   const name = name || 'World';
@@ -46,6 +51,43 @@ This nicely compliments the [Component Driven Development approach from the Styl
 
 > Check out this [great talk](https://www.youtube.com/watch?v=Io6JjgckHbg&t=1471s) by Justin Fagnani about **lit-html**.
 
+### LitElement
+[`LitElement`](https://github.com/Polymer/lit-element) is a base class provided by the Polymer team that provides some nice decoration on top of the raw `HTMLTemplate` class and additionally provides some nice lifecycle hooks, like a `_render()` method.  It also exports `html` from **lit-html**.
+
+Here is an extended example using the `HelloComponent` from above that accepts an input to display a greeting.
+```javascript
+import { LitElement, html } from '@polymer/lit-element';
+
+class GreetingComponent extends LitElement {
+  
+  static get properties() {
+    return {
+      name: {
+        type: String,
+        attrName: 'name'
+      }
+    };
+  }
+
+  _render(props) {
+    return html`
+      <style>
+        :host .name {
+          color: green;
+        }
+      </style>
+      
+      <h1>Hello <span class="name">${props.name}!</span></h1>
+    `;
+  }
+}
+
+customElements.define('x-greeting', GreetingComponent);
+
+// Usage
+// <x-greeting name="Owen"></x-greeting>
+```
+
 ## Developement Guide
 
 ### NodeJS
@@ -56,7 +98,8 @@ $ node -v
 $ npm -v
 ```
 
-> **Note**: In some cases, you may need to open a new terminal window.
+### Yarn
+[Yarn](https://yarnpkg.com/) is my personal preference for Project Evergreen, so for contributors, please install it too.
 
 ### Workflows
 It is recommended that [**npm scripts**](https://docs.npmjs.com/misc/scripts) be used to capture common, development related workflows used in maintaining an application, like:
@@ -116,12 +159,14 @@ As browsers evolve automatically ("evergreen"), the build will evolve as well, t
 * [x] [Observables](https://github.com/tc39/proposal-observable) 🤞
 
 ##### Sample JavaScript Code
+> _**Note:**_ this example extends from `HTMLElement`
+
 ```javascript
 // sample code
 import { html, render } from 'lit-html';
 import css from './footer.css';
 
-class Footer extends HTMLElement {
+class FooterComponent extends HTMLElement {
 
   constructor() {
     super();
@@ -143,7 +188,9 @@ class Footer extends HTMLElement {
   }
 }
 
-customElements.define('pe-footer', Footer);
+customElements.define('x-footer', FooterComponent);
+
+// Usage: <x-footer></x-footer>
 ```
 
 #### CSS
