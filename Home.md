@@ -39,11 +39,19 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 * Operate with security and trust in mind
 
 ## Table of Contents
-- [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack) (WIP)
-- [Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide) (WIP)
-- [Build Pipline](https://github.com/ProjectEvergreen/project-evergreen/wiki/Build-Pipeline) (WIP)
-- [Unit Testing](https://github.com/ProjectEvergreen/project-evergreen/wiki/Unit-Testing) (WIP)
-- [Browser Support Matrix](https://github.com/ProjectEvergreen/project-evergreen/wiki/Browser-Support-Matrix) (TODO)
+- [Technology Stack](Technology-Stack)
+- [Styleguide](Styleguide)
+- [Build Pipline](Build-Pipeline) (WIP)
+- [Unit Testing](Unit-Testing) (WIP)
+- [Browser Support Matrix](Browser-Support-Matrix) (WIP)
+- [Routing](Routing) (TODO)
+- [State Management](State-Management) (TODO)
+
+### Guides
+- [Guide: Creating A Web Component](Guide-Creating-A-Web-Component) (TODO)
+- [Guide: Deploying To Production](Guide-Deploying-To-Production) (TODO)
+- [Guide: Publishing A Component](Guide-Publishing-A-Component) (TODO)
+- [Guide: Starting A New Project](Guide-Starting-A-New-Project) (TODO)
 
 #### Other Topics (?)
 - [] Hosting (AWS, other?)

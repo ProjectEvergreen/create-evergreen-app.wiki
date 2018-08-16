@@ -1,5 +1,6 @@
 Just as important as the way the application is written, is how to structure and organize the application.  This section covers general conventions for designing and architecting a web application that builds around Component Driven Development and the [App Shell Model](https://developers.google.com/web/fundamentals/architecture/app-shell).
 
+> Components are not owned by any framework.  With ES2015+ `import`, th file system becomes more flexible.  Make sure to organize and adapt your code organization as best suits the needs of your app and team.  The following is just guide that favors flat directories where possible and birds of a feather co-location for component assets.
 
 ## Project Structure
 Setting up our workspace is a good first step for starting any application.  Let's take a look at what makes up a typical project structure:
@@ -266,16 +267,3 @@ class TodoListItem extends HTMLElement {
   }
 }
 ```
-
-> The general rule of 👍 is
-> * Pass data down
-> * Bubble events up
-
-## State Management
-TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/30
-
-## Routing
-TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/2
-
-## Unit testing
-TODO - https://github.com/ProjectEvergreen/project-evergreen/issues/1

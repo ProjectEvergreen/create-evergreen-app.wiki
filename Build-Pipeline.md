@@ -78,7 +78,7 @@ module.exports = {
 #### Considerations
 As powerful as **webpack** is, it does provide a lot of seemingly "magical" functionality out of the box, in particular its ability to use `import` to turn just about anything into a module (css, images, text files, etc).  While this is convenient at build time and for development, being able to use `import` on non JavaScript modules is not part of the specification.  For this reason, we urge developers to understand what **webpack** does that _is_ spec compliant, and what it does that _isn't_.
 
-### Babel
+### Babel (WIP)
 [**Babel**](https://babeljs.io/) is a compiler for JavaScript that transforms modern JavaScript down to a specific "target" of JavaScript.  For example, source code could be written using 2018+ syntax, but transformed such that older browsers that don't support that syntax can still run that JavaScript.
 
 #### .babelrc
@@ -92,7 +92,7 @@ For consisteny, all babel configuration should managed at the root of the projec
 #### preset-env
 When used with [**babel-preset-env**](https://babeljs.io/docs/plugins/preset-env/), we can configure Babel with our target browser demographic, and then only transpile the code needed to support those browsers.  In this way, as browsers mature, so will the generated JavaScript code, which is ideal since native features like `import` and `class` will only continue to get more performant over time as browser vendors continue to iterate on their JavaScript engines.
 
-### PostCSS
+### PostCSS (WIP)
 [**PostCSS**](https://postcss.org/), much like **Babel** is a compiler, but for CSS!  Just as with **Babel**, we can use modern CSS features without a transpilation process from a higher level version of CSS (LESS, SASS).  CSS has finally arrived in modern web applications! ✨
 
 #### postcss.config.js
@@ -118,4 +118,3 @@ Code quality and a consistent styleguide are important for any application.  It'
 #### .eslintrc
 Keep your _.eslintrc_ file in the root of the project.  Rather than show a sample config, here are some recommended configs to get you started:
 - [Project Evergreen](https://github.com/ProjectEvergreen/todo-app/blob/master/.eslintrc)
-- Others (TODO)

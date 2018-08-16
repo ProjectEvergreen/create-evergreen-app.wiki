@@ -7,7 +7,7 @@ Below are some key technologies that provide direct benefit to the development p
 >
 > We appreciate all contributions!  🙏
 
-## Dependencies
+## Libraries
 ### lit-html
 [**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
 
