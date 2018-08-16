@@ -11,6 +11,21 @@ The aim of Project Evergreen is just to provide a certain perspective on how to 
 
 We do want your feedback and contributions though, to best understand how you develop and what tools, patterns, conventions, and workflows you like and for what reasons, if not covered in our documentatation.  If we can, we'll work together with you on an "evergreen" solution that may satisfy the same use case!  Either way it is a win-win since we'll all learn something together.
 
+## Table of Contents
+- [Technology Stack](Technology-Stack)
+- [Styleguide](Styleguide)
+- [Build Pipline](Build-Pipeline) (WIP)
+- [Unit Testing](Unit-Testing) (WIP)
+- [Browser Support Matrix](Browser-Support-Matrix) (WIP)
+- [Routing](Routing) (TODO)
+- [State Management](State-Management) (TODO)
+
+### Guides
+- [Guide: Creating A Web Component](Guide-Creating-A-Web-Component) (TODO)
+- [Guide: Deploying To Production](Guide-Deploying-To-Production) (TODO)
+- [Guide: Publishing A Component](Guide-Publishing-A-Component) (TODO)
+- [Guide: Starting A New Project](Guide-Starting-A-New-Project) (TODO)
+
 ## Guiding Principles
 The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
 - Support a community of asking questions, being curious, and pushing the boundaries
@@ -37,21 +52,6 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 * Only give users what they need, when they need it
 * Drive engagement through a focus runtime performance and responsiveness
 * Operate with security and trust in mind
-
-## Table of Contents
-- [Technology Stack](Technology-Stack)
-- [Styleguide](Styleguide)
-- [Build Pipline](Build-Pipeline) (WIP)
-- [Unit Testing](Unit-Testing) (WIP)
-- [Browser Support Matrix](Browser-Support-Matrix) (WIP)
-- [Routing](Routing) (TODO)
-- [State Management](State-Management) (TODO)
-
-### Guides
-- [Guide: Creating A Web Component](Guide-Creating-A-Web-Component) (TODO)
-- [Guide: Deploying To Production](Guide-Deploying-To-Production) (TODO)
-- [Guide: Publishing A Component](Guide-Publishing-A-Component) (TODO)
-- [Guide: Starting A New Project](Guide-Starting-A-New-Project) (TODO)
 
 #### Other Topics (?)
 - [] Hosting (AWS, other?)
