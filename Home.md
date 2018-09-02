@@ -67,3 +67,5 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 - [Custom Elements Everywhere](https://custom-elements-everywhere.com/)
 - [lit-html-examples](https://github.com/LarsDenBakker/lit-html-examples)
 - [create-lit-app](https://github.com/thepassle/create-lit-app/)
+- [Web Hypertext Application Technology Working Group (WHATWG)](https://github.com/whatwg)
+- [World Wide Web Consortium (W3C)](https://github.com/w3c)
