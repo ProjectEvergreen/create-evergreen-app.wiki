@@ -43,14 +43,12 @@ module.exports = {
     rules: [{
       test: /\.(js*)$/,
       enforce: 'pre',
-      loader: 'eslint-loader',
-      exclude: path.join(__dirname, 'node_modules')
+      loader: 'eslint-loader'
     }, {
       test: /\.(js*)x$/,
       loaders: [
         'babel-loader'
-      ],
-      exclude: path.join(__dirname, 'node_modules')
+      ]
     }, {
       test: /\.woff(2)?(\?v=[0-9]\.[0-9]\.[0-9])?$/,
       loader: 'url-loader?limit=10000&mimetype=application/font-woff'
@@ -78,14 +76,37 @@ module.exports = {
 #### Considerations
 As powerful as **webpack** is, it does provide a lot of seemingly "magical" functionality out of the box, in particular its ability to use `import` to turn just about anything into a module (css, images, text files, etc).  While this is convenient at build time and for development, being able to use `import` on non JavaScript modules is not part of the specification.  For this reason, we urge developers to understand what **webpack** does that _is_ spec compliant, and what it does that _isn't_.
 
-### Babel (WIP)
+### Browserslist
+Both the "env" presets available for **Babel** and **PostCSS** are made possible courtesy of an awesome tool called [**Browserslist**](https://github.com/browserslist/browserslist) and this makes this tool a core part of an evergreen build pipeline.   Essentially, **Browserlist** allows querying of [CanIUse](https://caniuse.com/) data to determine based on the browser query provided, what features are / aren't available.  This in turn allows **Babel** and **PostCSS** to intelligenty transpile only what's needed for the features that are missing, thus ensuring an "evergreen" experience for users and developers.  Nice. 😎
+
+To [target modern evergreen browsers](https://github.com/babel/babel/issues/7789), use a _.browserslistrc_ file like this:
+```shell
+> 1%
+not op_mini all
+not ie 11
+```
+
+```shell
+$ npx browserslist
+and_chr 67
+and_uc 11.8
+chrome 67
+edge 17
+firefox 61
+ios_saf 11.3-11.4
+ios_saf 11.0-11.2
+safari 11.1
+```
+
+### Babel
 [**Babel**](https://babeljs.io/) is a compiler for JavaScript that transforms modern JavaScript down to a specific "target" of JavaScript.  For example, source code could be written using 2018+ syntax, but transformed such that older browsers that don't support that syntax can still run that JavaScript.
 
 #### .babelrc
-For consisteny, all babel configuration should managed at the root of the project in a _.babelrc_ file.  A sample configuration would look like this:
+For consisteny, all babel configuration should managed at the root of the project in a _.babelrc_ file.  A sample configuration that uses [@babel/preset-env](https://babeljs.io/docs/en/babel-preset-env.html) would look like this:
 ```javascript
+// babel.config.js
 {
-  "presets": ["env"]
+  "presets": ["@babel/preset-env"]
 }
 ```
 
@@ -109,8 +130,34 @@ module.exports = {
 #### postcss-preset-env
 When used with [**postcss-preset-env**](https://babeljs.io/docs/plugins/preset-env/), we can configure **PostCSS** with our target browser demographic, and then only transpile the CSS features needed to support those browsers.  Just as with our JavaScript, as browsers mature, so will the generated CSS code.
 
-### Browserlist
-Both the "env" presets available for **Babel** and **PostCSS** are made possible courtesy of an awesome tool called [**Browserlist**](https://github.com/browserslist/browserslist). Essentially, **Browserlist** allows querying of [CanIUse](https://caniuse.com/) data to determine based on the browser query provided, what features are / aren't available.  This in turn allows **Babel** and **PostCSS** to intelligenty transpile only what's needed for the features that are missing, thus ensuring an "evergreen" experience for users and developers.  Nice. 😎
+### Polyfills
+Depending on the browsers needing to be targetted, a few different polyfills might be needed
+
+> ⚠️ If using a module bundler like **webpack**, [polyfills should NOT be bundled](https://github.com/Polymer/lit-element/issues/72#issuecomment-390894353).  Instead use something like [**CopyWebpackPlugin**](https://github.com/webpack-contrib/copy-webpack-plugin) or load them from a CDN via `<script>` tags instead (like we'll do in our below examples).
+
+#### Web Components
+Certain browsers don't have all the Web Components APIs available yet.  Use a [progressive enhancement based polyfill](https://github.com/webcomponents/webcomponentsjs) for these browsers, like **webcomponents-bundle**.
+```html
+<!-- Web Components poyfill, e.g. for Firefox -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/2.0.2/webcomponents-bundle.js"></script>
+```
+
+#### ES5 / ES2015+ Support
+Older browsers will likely not have all JavaScript features supported (like [`Function.proptype.toString()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/toString)) and such will need polyfills.
+```html
+<!-- JavaScript polyfills, e.g. FOR IE11 -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.0.0/polyfill.js"></script>
+```
+
+#### ES5 Adapter
+However, if transpiling down to ES5 and because Custom Elements v1 must be `class` based, transpiling these v0 Custom Elements will break in modern browsers. This means a shim must be put in place to wrap these Custom Elements so they will  This
+```html
+<!-- Add forwards compatibility for ES5 transpiled web components, e.g. for Chrome, Safari -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/2.0.2/custom-elements-es5-adapter.js"></script>
+```
+
+> 📝 The error is known issue, as the `()` is used for progressive feature detection.
+
 
 ### ESLint
 Code quality and a consistent styleguide are important for any application.  It's not so much about which is better, tabs or spaces for example, but rather which one everyone can agree to for the sake of the project, and then locking that style in with [ESLint](https://eslint.org/).  We encourage making it a team effort so buy in can be assured from all contributors.
@@ -118,3 +165,134 @@ Code quality and a consistent styleguide are important for any application.  It'
 #### .eslintrc
 Keep your _.eslintrc_ file in the root of the project.  Rather than show a sample config, here are some recommended configs to get you started:
 - [Project Evergreen](https://github.com/ProjectEvergreen/todo-app/blob/master/.eslintrc)
+
+## General Quickstart
+To target modern browsers using **webpack**, **Babel**, **PostCSS**, and **LitElement** see the below steps.  IE Instructions included at the end.
+
+1. Install Dependencies (Yarn / npm)
+   Install the following tools via Yarn / npm to get a _package.json_ like this:
+    ```json
+    "devDependencies": {
+      "@babel/core": "^7.0.0",
+      "@babel/preset-env": "^7.0.0",
+      "babel-loader": "^8.0.1",
+      "babel-plugin-transform-builtin-classes": "^0.6.1",
+      "css-loader": "^0.28.11",
+      "css-to-string-loader": "^0.1.3",
+      "cssnano": "^3.10.0",
+      "file-loader": "^1.1.11",
+      "html-webpack-plugin": "^3.2.0",
+      "postcss-cssnext": "^3.1.0",
+      "postcss-loader": "^2.1.5",
+      "url-loader": "^1.0.1",
+      "webpack": "^4.8.3",
+      "webpack-cli": "^2.1.3",
+      "webpack-dev-server": "^3.1.4",
+      "webpack-merge": "^4.1.2"
+    ```
+1. Setup **webpack**
+    ```javascript
+    const HtmlWebpackPlugin = require('html-webpack-plugin');
+    const path = require('path');
+
+    module.exports = {
+      context: path.resolve('./src'),
+
+      mode: 'production',
+
+      /* start writing some code at src/index.js! */
+      entry: {
+        index: './index'
+      },
+
+      output: {
+        filename: '[name].[chunkhash].bundle.js'
+      },
+      
+      module: {
+        rules: [{
+          test: /\.js$/,
+          loader: 'babel-loader'
+        }, {
+          test: /\.css$/,
+          use: ['css-to-string-loader', 'css-loader', 'postcss-loader']
+        }, {
+          test: /\.woff(2)?(\?v=[0-9]\.[0-9]\.[0-9])?$/,
+          loader: 'url-loader?limit=10000&mimetype=application/font-woff'
+        }, {
+          test: /\.(ttf|eot|svg|jpe?g|png|gif|otf)(\?v=[0-9]\.[0-9]\.[0-9])?$/,
+          loader: 'file-loader'
+        }]
+      },
+
+      plugins: [
+
+        new HtmlWebpackPlugin({
+          chunksSortMode: 'dependency'
+        })
+      
+      ]
+
+    };
+    ```
+1. Setup **Browserslist** (_.browserslistrc_)
+    ```shell
+    > 1%
+    not op_mini all
+    not ie 11
+    ```
+1. Setup Babel (_babel.config.js_)
+    ```javascript
+    module.exports = {
+
+      presets: ['@babel/preset-env'],
+      
+      /* 
+       * needed for LitElement 
+       * https://github.com/WebReflection/babel-plugin-transform-builtin-classes 
+       */
+      plugins: [
+        ['babel-plugin-transform-builtin-classes', {
+          globals: ['LitElement']
+        }]
+      ]
+      
+    };
+    ```
+1. Setup PostCSS (_postcss.config.js_)
+    ```javascript
+    module.exports = {
+      plugins: {
+        'postcss-cssnext': {},
+        'cssnano': {}
+      }
+    };
+    ```
+1. Setup Polyfills
+    ```html
+    <script src="//cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/2.0.2/webcomponents-bundle.js"></script>
+    ```
+
+### For IE11
+1. In _.browserslistrc_, allow IE 11
+    ```
+    > 1%
+    not op_mini all
+    ```
+1. Include ES5 / ES2015+ polyfills for IE 11 and forward op of ES5 / v0 Custom Element
+    ```html
+    <!-- Add forwards compatibility for ES5 transpiled web components -->
+    <!-- https://github.com/Polymer/lit-element/issues/72#issuecomment-390894353 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/2.0.2/custom-elements-es5-adapter.js"></script>
+    
+    <!-- JavaScript polyfill FOR IE11 -->
+    <script src="//cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.0.0/polyfill.js"></script>
+
+    <!-- Web Components poyfill for Firefox -->
+    <script src="//cdnjs.cloudflare.com/ajax/libs/webcomponentsjs/2.0.2/webcomponents-bundle.js"></script>
+    ```
+
+## Recommended Documentation
+- [Technology Stack](Technology-Stack)
+- [Starting A New Project](Guide-Starting-A-New-Project)
+- [Creating A Web Component](Guide-Creating-A-Web-Component)

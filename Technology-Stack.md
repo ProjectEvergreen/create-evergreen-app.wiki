@@ -7,87 +7,6 @@ Below are some key technologies that provide direct benefit to the development p
 >
 > We appreciate all contributions!  🙏
 
-## Libraries
-### lit-html
-[**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
-
-> Note: We are currently evaluating the use of [`lit-html-element`](https://github.com/ProjectEvergreen/project-evergreen/issues/14) or other similar base `class` solutions.
-
-```javascript
-// example: HTML-in-JS (think of JSX)
-import {html, render} from 'lit-html';
-
-const HelloWorldComponent = (name) => {
-  const name = name || 'World';
-
-  return html`
-    <h1>Hello ${name}!</h1>
-  `;
-}
-
-render(HelloWorldComponent, document.getElementById('app'));
-```
-
-```javascript
-// example: consuming an external template (like for Vue / Angular), using webpack
-import {html, render} from 'lit-html';
-import HelloWorldComponentTemplate from '!to-string-loader!html-loader!./hello-world.template.html';
-
-const HelloWorldComponent = (name) => {
-  const name = name || 'World';
-
-  return html`${HelloWorldComponentTemplate}`;
-}
-
-render(HelloWorldComponent, document.getElementById('app'));
-```
-
-This nicely compliments the [Component Driven Development approach from the Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide), as well as the potential of not being needed when future specfications come along.
-
-**lit-html** is not the only option here however, so check out some of the others if you want, like [**hyperHTML**](https://github.com/WebReflection/hyperHTML).  Keep in mind that whatever library you use choose, that it sticks to the use of JavaScript template string literals.
-
-> #### Note
-> We can also use **lit-html** to import our CSS!  See the Component Driven Development guide above for examples!
-
-> Check out this [great talk](https://www.youtube.com/watch?v=Io6JjgckHbg&t=1471s) by Justin Fagnani about **lit-html**.
-
-### LitElement
-[`LitElement`](https://github.com/Polymer/lit-element) is a base class provided by the Polymer team that provides some nice decoration on top of the raw `HTMLTemplate` class and additionally provides some nice lifecycle hooks, like a `_render()` method.  It also exports `html` from **lit-html**.
-
-Here is an extended example using the `HelloComponent` from above that accepts an input to display a greeting.
-```javascript
-import { LitElement, html } from '@polymer/lit-element';
-
-class GreetingComponent extends LitElement {
-  
-  static get properties() {
-    return {
-      name: {
-        type: String,
-        attrName: 'name'
-      }
-    };
-  }
-
-  _render(props) {
-    return html`
-      <style>
-        :host .name {
-          color: green;
-        }
-      </style>
-      
-      <h1>Hello <span class="name">${props.name}!</span></h1>
-    `;
-  }
-}
-
-customElements.define('x-greeting', GreetingComponent);
-
-// Usage
-// <x-greeting name="Owen"></x-greeting>
-```
-
 ## Developement Guide
 
 ### NodeJS
@@ -218,3 +137,93 @@ customElements.define('x-footer', FooterComponent);
   }
 }
 ```
+
+## Libraries
+### lit-html
+[**lit-html**](https://github.com/Polymer/lit-html) is a client side library that improves upon the JavaScript feature of [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) by allowing the creation of [HTML Templates (`<templates>`)](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template) using JavaScript, that can then be efficiently rendered and re-rendered.
+
+> Note: We are currently evaluating the use of [`lit-html-element`](https://github.com/ProjectEvergreen/project-evergreen/issues/14) or other similar base `class` solutions.
+
+```javascript
+// example: HTML-in-JS (think of JSX)
+import {html, render} from 'lit-html';
+
+const HelloWorldComponent = (name) => {
+  const name = name || 'World';
+
+  return html`
+    <h1>Hello ${name}!</h1>
+  `;
+}
+
+render(HelloWorldComponent, document.getElementById('app'));
+```
+
+```javascript
+// example: consuming an external template (like for Vue / Angular), using webpack
+import {html, render} from 'lit-html';
+import HelloWorldComponentTemplate from '!to-string-loader!html-loader!./hello-world.template.html';
+
+const HelloWorldComponent = (name) => {
+  const name = name || 'World';
+
+  return html`${HelloWorldComponentTemplate}`;
+}
+
+render(HelloWorldComponent, document.getElementById('app'));
+```
+
+This nicely compliments the [Component Driven Development approach from the Styleguide](https://github.com/ProjectEvergreen/project-evergreen/wiki/Styleguide), as well as the potential of not being needed when future specfications come along.
+
+**lit-html** is not the only option here however, so check out some of the others if you want, like [**hyperHTML**](https://github.com/WebReflection/hyperHTML).  Keep in mind that whatever library you use choose, that it sticks to the use of JavaScript template string literals.
+
+> #### Note
+> We can also use **lit-html** to import our CSS!  See the Component Driven Development guide above for examples!
+
+> Check out this [great talk](https://www.youtube.com/watch?v=Io6JjgckHbg&t=1471s) by Justin Fagnani about **lit-html**.
+
+### LitElement
+[`LitElement`](https://github.com/Polymer/lit-element) is a base class provided by the Polymer team that provides some nice decoration on top of the raw `HTMLTemplate` class and additionally provides some nice lifecycle hooks, like a `_render()` method.  It also exports `html` from **lit-html**.
+
+Here is an extended example using the `HelloComponent` from above that accepts an input to display a greeting.
+```javascript
+import { LitElement, html } from '@polymer/lit-element';
+
+class GreetingComponent extends LitElement {
+  
+  static get properties() {
+    return {
+      name: {
+        type: String,
+        attrName: 'name'
+      }
+    };
+  }
+
+  _render(props) {
+    return html`
+      <style>
+        :host .name {
+          color: green;
+        }
+      </style>
+      
+      <h1>Hello <span class="name">${props.name}!</span></h1>
+    `;
+  }
+}
+
+customElements.define('x-greeting', GreetingComponent);
+
+// Usage
+// <x-greeting name="Owen"></x-greeting>
+```
+
+### hyperHTML
+// TODO
+
+## Recommended Documentation
+- [Build Pipeline](Build-Pipeline)
+- [Styleguide](Styleguide)
+- [Creating A Web Component](Guide-Creating-A-Web-Component)
+- [Starting A New Project](Guide-Starting-A-New-Project)

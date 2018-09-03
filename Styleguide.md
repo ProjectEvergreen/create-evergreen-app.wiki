@@ -46,7 +46,7 @@ Setting up our workspace is a good first step for starting any application.  Let
 ```
 
 * `/` - at the root of the project are our configuration files i.e. _.eslintrc_, _.babelrc_, webpack configs, etc
-* `src/app/` - main application module
+* `src/app/` - main application module, referenced in the entry point
 * `src/components/` - resusable UI component modules (custom elements)
 * `src/services/` - non UI functions / classes for handling + wrapping backend REST or browser APIs calls, typically not tied to the UI
 * `src/pages/` - routable "views" / states (also custom elements)
@@ -267,3 +267,7 @@ class TodoListItem extends HTMLElement {
   }
 }
 ```
+
+## Recommended Documentation
+- [Creating A Web Component](Guide-Creating-A-Web-Component)
+- [Starting A New Project](Guide-Starting-A-New-Project)
