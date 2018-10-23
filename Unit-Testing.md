@@ -9,15 +9,13 @@ Unit testing is an important part of developing any application.  This document 
 ### Setup
 Karma is a bit configuration heavy, but very robust and provides great developer workflows like file watching / reload, persisting the test runner to enable test-driven development (TDD), and code coverage reports.
 
-> For this example, we'll be using **webpack**, **Jasmine**, and **Puppeteer** (headless chrome) altthough usingn **webpack** is not required (see later comments).
+> For this example, we'll be using **webpack**, **Jasmine**, and **Puppeteer** (headless chrome).  Using **webpack** is _not_ required (see later comments).
 
 #### Install Karma and needed dependencies 📦
 ```shell
 npm install istanbul-instrumenter-loader@^3.0.1 jasmine@^3.2.0 jasmine-core@^3.2.1 karma@^3.0.0 karma-chrome-launcher@^2.2.0 karma-coverage-istanbul-reporter@^2.0.4 karma-jasmine@^1.1.2 karma-junit-reporter@^1.2.0 karma-sourcemap-loader@^0.3.7 karma-webpack@^3.0.5
 puppeteer@^0.11.0 --save-dev
 ```
-
-> **Note**: this is based of a project using Karma webpack.  Not using webpack, reach out here and we can help you figure it out!
 
 #### Configure Karma ️️⚙️
 There are two files for setting up Karma, both should be placed in the root of your project's repository.
