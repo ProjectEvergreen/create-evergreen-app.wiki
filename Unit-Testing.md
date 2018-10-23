@@ -4,13 +4,12 @@ Unit testing is an important part of developing any application.  This document 
 > If you're interested in some unit testing related tasks, please consider checking out some related issues which we would love your help with! 🙏
 > - Adding unit testing to projects like the [website](https://github.com/ProjectEvergreen/projectevergreen.github.io/issues/18) or [todo-app](https://github.com/ProjectEvergreen/todo-app/issues/12)
 > - More documentation and examples of testing, like for event handling (Custom Events)
-> - Please open an issue [here](https://github.com/ProjectEvergreen/project-evergreen) if you would like to run unit tests with Karma but NOT webpack and we can get some examples added.
 
 ## Karma (Recommended)
 ### Setup
 Karma is a bit configuration heavy, but very robust and provides great developer workflows like file watching / reload, persisting the test runner to enable test-driven development (TDD), and code coverage reports.
 
-> For this example, we'll be using **webpack**, **Jasmine**, and **Puppeteer** (headless chrome)
+> For this example, we'll be using **webpack**, **Jasmine**, and **Puppeteer** (headless chrome) altthough usingn **webpack** is not required (see later comments).
 
 #### Install Karma and needed dependencies 📦
 ```shell
@@ -142,7 +141,7 @@ module.exports = function (config) {
 };
 ```
 
-> If not using webpack, use the [`preprocessors`](http://karma-runner.github.io/3.0/config/preprocessors.html) API to process your application code.
+> If not using webpack, use the [`preprocessors`](http://karma-runner.github.io/3.0/config/preprocessors.html) API to process your application code as needed.
 
 ### Create a test! 🔴 🔵
 > 👉 Checkout our [Technology Stack](https://github.com/ProjectEvergreen/project-evergreen/wiki/Technology-Stack) wiki docs to learn more about `lit-html` and `LitElement`
