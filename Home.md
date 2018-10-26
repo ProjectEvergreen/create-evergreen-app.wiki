@@ -16,7 +16,7 @@ We do want your feedback and contributions though, to best understand how you de
 - [Styleguide](Styleguide)
 - [Build Pipline](Build-Pipeline) (WIP)
 - [Unit Testing](Unit-Testing)
-- [Performance](Performance)
+- [Performance](Performance) (TODO)
 - [Browser Support Matrix](Browser-Support-Matrix)
 - [Routing](Routing) (TODO)
 - [State Management](State-Management) (TODO)
