@@ -217,6 +217,20 @@ Happy testing! 🎉
 
 > For a complete working example, check out [**create-evergreen-app**](https://github.com/ProjectEvergreen/create-evergreen-app).
 
+### Other Browsers
+For convenience, [Create Evergreen App](https://github.com/ProjectEvergreen/create-evergreen-app) comes with the dependencies needed to run two browsers out of the box
+1. Chrome (headless w/[Puppeteer](https://github.com/GoogleChrome/puppeteer/))
+1. Firefox
+
+- For information on adding more browsers, see [the Karma docs](http://karma-runner.github.io/3.0/config/browsers.html).
+
+#### Firefox
+**Using Firefox**
+1. Firefox (and other browsers) will likely need Custom Elements and Shadow DOM polyfilled.  To add this polyfill in Karma, uncomment the lines in the `files` array in _karma.conf.js_ related to  `~@webcomponents`.
+1. Add Firefox to the `browsers` array in _karma.conf.js_.
+
+> Chrome headless is enabled by default since it is the most portable between local and continuous integration environments.
+
 ## Web Component Tester
 Web Component Tester was developed by the Polymer team with the goal of providing a test driven runtime and environment.  In addition to being a test runner, it also provides [Mocha](https://mochajs.org/) and [Chai](https://www.chaijs.com/) out of the box with support for both TDD and BDD testing flavors.
 
