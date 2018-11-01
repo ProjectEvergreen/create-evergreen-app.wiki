@@ -199,6 +199,8 @@ describe('Header Component', () => {
 });
 ```
 
+> For a more complex test setup, see this [repo](https://github.com/ContributaryCommunity/www.contributary.community/tree/master/src/components/dropdown).
+
 ### Run the tests! 🏃
 Create an npm script in _package.json_
 ```javascript
@@ -216,6 +218,7 @@ $ npm run test
 Happy testing! 🎉
 
 > For a complete working example, check out [**create-evergreen-app**](https://github.com/ProjectEvergreen/create-evergreen-app).
+
 
 ### Other Browsers
 For convenience, [Create Evergreen App](https://github.com/ProjectEvergreen/create-evergreen-app) comes with the dependencies needed to run two browsers out of the box
