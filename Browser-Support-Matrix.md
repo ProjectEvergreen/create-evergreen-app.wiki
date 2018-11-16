@@ -57,6 +57,21 @@ not op_mini all
 not ie 11
 ```
 
+Output when run through `browserslist` (supported browsers)
+```shell
+$ ./node_modules/.bin/browserslist
+and_chr 69
+and_uc 11.8
+chrome 69
+chrome 68
+edge 17
+firefox 62
+firefox 61
+ios_saf 11.3-11.4
+ios_saf 11.0-11.2
+safari 11.1
+```
+
 ### IE11
 For IE11 support, this is the recommended configuration for your _browserslistrc_ file.
 ```shell
