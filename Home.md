@@ -56,6 +56,7 @@ Ultimately, our apps need to please our users.  Project Evergreen believes that 
 * Operate with security and trust in mind
 
 #### Other Topics (?)
+- Visual Studio Code [Evergreen Scaffold Extension](https://marketplace.visualstudio.com/items?itemName=hutchdev.vscode-evergreen)
 - [] Hosting (AWS, other?)
 - [] Release Management (Continous Integration / Continuous Delivery)
 
