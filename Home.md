@@ -22,10 +22,11 @@ We do want your feedback and contributions though, to best understand how you de
 - [State Management](State-Management) (TODO)
 
 ### Guides
-- [Guide: Creating A Web Component](Guide-Creating-A-Web-Component) (TODO)
+- [Guide: Creating A Web Component](Guide-Creating-A-Web-Component)
 - [Guide: Deploying To Production](Guide-Deploying-To-Production) (TODO)
 - [Guide: Publishing A Component](Guide-Publishing-A-Component) (TODO)
 - [Guide: Starting A New Project](Guide-Starting-A-New-Project) (TODO)
+- [Guide: Serving Apps via Github Pages](Guide-Starting-A-New-Project)
 
 ## Guiding Principles
 The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
