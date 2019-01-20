@@ -10,6 +10,7 @@
   * [Routing config with webpack](#routing-config-with-webpack)
   * [404 redirect and index state](#404-redirect-and-index-state)
   * [Add build script](#add-build-script)
+  * [Manual Usage](#manual-usage)
 
 ## Quick Setup - Evergreen Scripts
 
@@ -161,3 +162,11 @@ Finally to make sure our builds are copied into our worktree(`dist`) folder afte
   "gh-pages": "npm run build && git -C dist rm -rf . && cp -r ./public/. ./dist/ && git -C dist add . && git -C commit -m 'Updating gh-pages' && git -C dist push origin gh-pages",
 }
 ```
+
+### Manual Usage
+Build, update, and serve files on github pages:
+```
+npm run gh-pages
+```
+
+Your app should now be available at https://YOUR_GIT_USER.github.io/YOUR_REPO/
