@@ -26,7 +26,7 @@ We do want your feedback and contributions though, to best understand how you de
 - [Guide: Deploying To Production](Guide-Deploying-To-Production) (TODO)
 - [Guide: Publishing A Component](Guide-Publishing-A-Component) (TODO)
 - [Guide: Starting A New Project](Guide-Starting-A-New-Project) (TODO)
-- [Guide: Serving Apps via Github Pages](Guide-Starting-A-New-Project)
+- [Guide: Serving Apps via Github Pages](Guide-Serving-Apps-via-Github-Pages)
 
 ## Guiding Principles
 The following outlines some of the values Project Evergreen has embraced and how it guides its strategy:
