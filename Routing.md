@@ -102,9 +102,8 @@ First import the dependencies
 ```js
 import { html, LitElement } from '@polymer/lit-element';
 import { connectRouter } from 'lit-redux-router';
-
-import css from './app.css';
 import store from './store.js';
+import css from './app.css';
 import '../components/header/header.js';
 
 import '../pages/home/docs.js';
@@ -119,7 +118,7 @@ Next underneath the dependencies you need to connect the router to the store.
 connectRouter(store);
 ```
 
-Each `<lit-route></lit-route> element requires a `path` attribute with a string for each page and `component` attribute with the string name of the component page element.
+Each `<lit-route></lit-route>` element requires a `path` attribute with a string for each page and `component` attribute with the string name of the component page element.
 
 
 Within your component's render function you can add each route, here's a complete example:
@@ -127,9 +126,9 @@ Within your component's render function you can add each route, here's a complet
 
 ```js
 import { html, LitElement } from '@polymer/lit-element';
-import css from './app.css';
 import { connectRouter } from 'lit-redux-router';
 import store from './store.js';
+import css from './app.css';
 import '../components/header/header.js';
 
 import '../pages/home/docs.js';
